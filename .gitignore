@@ -52,3 +52,13 @@ prompt
 server.log
 # Skills directory
 /skills/
+
+# Sandbox internals
+/.zscripts/
+/.z-ai-config/
+
+# Local downloads (preview screenshots, not part of app)
+/download/
+
+# Deploy credentials
+.env.deploy
