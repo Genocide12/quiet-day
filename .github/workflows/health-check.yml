@@ -1,0 +1,33 @@
+name: Hourly Health Check
+
+on:
+  schedule:
+    - cron: '0 * * * *'  # every hour
+  workflow_dispatch:
+
+jobs:
+  health-check:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Call health-check endpoint
+        env:
+          CRON_SECRET: ${{ secrets.CRON_SECRET }}
+          APP_URL: ${{ secrets.APP_URL }}
+        run: |
+          set -e
+          echo "Calling $APP_URL/api/health-check at $(date -u +%FT%TZ)"
+          response=$(curl -s -w "\n%{http_code}" -H "Authorization: Bearer $CRON_SECRET" "$APP_URL/api/health-check")
+          http_code=$(echo "$response" | tail -1)
+          body=$(echo "$response" | sed '$d')
+          echo "HTTP $http_code"
+          echo "Body: $body"
+          if [ "$http_code" != "200" ]; then
+            echo "::error::Health check failed with HTTP $http_code"
+            exit 1
+          fi
+          # Check if all services ok
+          if ! echo "$body" | grep -q '"ok":true'; then
+            echo "::error::One or more services are down"
+            exit 1
+          fi
+          echo "All services OK"
