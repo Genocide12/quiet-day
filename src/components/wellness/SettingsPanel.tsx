@@ -36,10 +36,12 @@ export function SettingsPanel() {
   };
 
   return (
-    <Card>
+    <Card className="card-soft">
       <CardHeader className="pb-3">
-        <CardTitle className="flex items-center gap-2 text-base">
-          <SettingsIcon className="h-4 w-4 text-primary" />
+        <CardTitle className="flex items-center gap-2 text-base font-serif font-medium">
+          <span className="w-7 h-7 rounded-full flex items-center justify-center bg-primary/10">
+            <SettingsIcon className="h-3.5 w-3.5 text-primary" />
+          </span>
           {tr(UI.settings, lang)}
         </CardTitle>
       </CardHeader>

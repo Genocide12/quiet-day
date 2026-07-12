@@ -127,14 +127,16 @@ export function StatsPanel() {
   };
 
   return (
-    <Card className="md:col-span-2">
+    <Card className="card-soft md:col-span-2 overflow-hidden">
       <CardHeader className="pb-3">
-        <CardTitle className="flex items-center justify-between text-base">
-          <span className="flex items-center gap-2">
-            <BarChart3 className="h-4 w-4 text-primary" />
+        <CardTitle className="flex items-center justify-between text-base font-serif">
+          <span className="flex items-center gap-2 font-medium">
+            <span className="w-7 h-7 rounded-full flex items-center justify-center bg-primary/10">
+              <BarChart3 className="h-3.5 w-3.5 text-primary" />
+            </span>
             {tr(UI.stats, lang)}
           </span>
-          <Button onClick={onExport} variant="outline" size="sm">
+          <Button onClick={onExport} variant="outline" size="sm" className="rounded-full">
             <Download className="h-4 w-4 mr-1" />
             {tr(UI.exportData, lang)}
           </Button>
@@ -142,98 +144,103 @@ export function StatsPanel() {
       </CardHeader>
       <CardContent>
         <Tabs defaultValue="trend">
-          <TabsList className="grid w-full grid-cols-3">
-            <TabsTrigger value="trend">
+          <TabsList className="grid w-full grid-cols-3 h-10 rounded-full bg-muted/50 border border-border/50 p-1 mb-5">
+            <TabsTrigger value="trend" className="rounded-full data-[state=active]:bg-background data-[state=active]:shadow-soft text-xs">
               <TrendingUp className="h-3 w-3 mr-1" />
               {tr(UI.weeklyTrend, lang)}
             </TabsTrigger>
-            <TabsTrigger value="heatmap">
+            <TabsTrigger value="heatmap" className="rounded-full data-[state=active]:bg-background data-[state=active]:shadow-soft text-xs">
               <CalendarDays className="h-3 w-3 mr-1" />
               {tr(UI.monthlyHeatmap, lang)}
             </TabsTrigger>
-            <TabsTrigger value="insights">💡 {tr(UI.insights, lang)}</TabsTrigger>
+            <TabsTrigger value="insights" className="rounded-full data-[state=active]:bg-background data-[state=active]:shadow-soft text-xs">
+              💡 {tr(UI.insights, lang)}
+            </TabsTrigger>
           </TabsList>
 
-          <TabsContent value="trend" className="space-y-4 mt-4">
+          <TabsContent value="trend" className="space-y-5 mt-5">
             <div>
-              <div className="text-xs text-muted-foreground mb-1">{tr(UI.water, lang)}</div>
-              <ResponsiveContainer width="100%" height={120}>
+              <div className="text-[11px] uppercase tracking-wider text-muted-foreground/70 mb-2">{tr(UI.water, lang)}</div>
+              <ResponsiveContainer width="100%" height={110}>
                 <BarChart data={week}>
-                  <CartesianGrid strokeDasharray="3 3" className="stroke-muted/30" />
-                  <XAxis dataKey="date" tick={{ fontSize: 10 }} />
-                  <YAxis tick={{ fontSize: 10 }} width={20} />
-                  <Tooltip contentStyle={{ fontSize: 12 }} />
-                  <Bar dataKey="water" fill="var(--primary)" radius={[4, 4, 0, 0]} />
+                  <CartesianGrid strokeDasharray="3 3" className="stroke-muted/30" vertical={false} />
+                  <XAxis dataKey="date" tick={{ fontSize: 10 }} axisLine={false} tickLine={false} />
+                  <YAxis tick={{ fontSize: 10 }} width={20} axisLine={false} tickLine={false} />
+                  <Tooltip contentStyle={{ fontSize: 12, borderRadius: 12, border: '1px solid var(--border)', background: 'var(--popover)' }} />
+                  <Bar dataKey="water" fill="var(--primary)" radius={[6, 6, 0, 0]} maxBarSize={32} />
                 </BarChart>
               </ResponsiveContainer>
             </div>
             <div>
-              <div className="text-xs text-muted-foreground mb-1">{tr(UI.mood, lang)}</div>
-              <ResponsiveContainer width="100%" height={120}>
+              <div className="text-[11px] uppercase tracking-wider text-muted-foreground/70 mb-2">{tr(UI.mood, lang)}</div>
+              <ResponsiveContainer width="100%" height={110}>
                 <LineChart data={week}>
-                  <CartesianGrid strokeDasharray="3 3" className="stroke-muted/30" />
-                  <XAxis dataKey="date" tick={{ fontSize: 10 }} />
-                  <YAxis domain={[1, 5]} tick={{ fontSize: 10 }} width={20} />
-                  <Tooltip contentStyle={{ fontSize: 12 }} />
-                  <Line type="monotone" dataKey="mood" stroke="var(--primary)" strokeWidth={2} dot={{ r: 3 }} connectNulls />
+                  <CartesianGrid strokeDasharray="3 3" className="stroke-muted/30" vertical={false} />
+                  <XAxis dataKey="date" tick={{ fontSize: 10 }} axisLine={false} tickLine={false} />
+                  <YAxis domain={[1, 5]} tick={{ fontSize: 10 }} width={20} axisLine={false} tickLine={false} />
+                  <Tooltip contentStyle={{ fontSize: 12, borderRadius: 12, border: '1px solid var(--border)', background: 'var(--popover)' }} />
+                  <Line type="monotone" dataKey="mood" stroke="var(--primary)" strokeWidth={2.5} dot={{ r: 4, fill: 'var(--primary)' }} connectNulls />
                 </LineChart>
               </ResponsiveContainer>
             </div>
             <div>
-              <div className="text-xs text-muted-foreground mb-1">{tr(UI.sleep, lang)}</div>
-              <ResponsiveContainer width="100%" height={120}>
+              <div className="text-[11px] uppercase tracking-wider text-muted-foreground/70 mb-2">{tr(UI.sleep, lang)}</div>
+              <ResponsiveContainer width="100%" height={110}>
                 <LineChart data={week}>
-                  <CartesianGrid strokeDasharray="3 3" className="stroke-muted/30" />
-                  <XAxis dataKey="date" tick={{ fontSize: 10 }} />
-                  <YAxis domain={[0, 12]} tick={{ fontSize: 10 }} width={20} />
-                  <Tooltip contentStyle={{ fontSize: 12 }} />
-                  <Line type="monotone" dataKey="sleep" stroke="var(--chart-2)" strokeWidth={2} dot={{ r: 3 }} connectNulls />
+                  <CartesianGrid strokeDasharray="3 3" className="stroke-muted/30" vertical={false} />
+                  <XAxis dataKey="date" tick={{ fontSize: 10 }} axisLine={false} tickLine={false} />
+                  <YAxis domain={[0, 12]} tick={{ fontSize: 10 }} width={20} axisLine={false} tickLine={false} />
+                  <Tooltip contentStyle={{ fontSize: 12, borderRadius: 12, border: '1px solid var(--border)', background: 'var(--popover)' }} />
+                  <Line type="monotone" dataKey="sleep" stroke="var(--chart-2)" strokeWidth={2.5} dot={{ r: 4, fill: 'var(--chart-2)' }} connectNulls />
                 </LineChart>
               </ResponsiveContainer>
             </div>
           </TabsContent>
 
           <TabsContent value="heatmap" className="mt-4">
-            <div className="grid grid-cols-10 gap-1">
+            <div className="grid grid-cols-10 gap-1.5">
               {heatmap.map((d) => (
                 <div
                   key={d.date}
-                  className={`aspect-square rounded-sm ${heatColor(d.score)} hover:ring-2 hover:ring-primary/50 transition-all`}
+                  className={`aspect-square rounded-md ${heatColor(d.score)} hover:ring-2 hover:ring-primary/40 hover:scale-110 transition-all cursor-default`}
                   title={`${d.date}: ${d.score}% (water ${d.water}, mood ${d.mood ?? '-'}, breath ${d.breath})`}
                 />
               ))}
             </div>
-            <div className="flex items-center justify-between mt-3 text-xs text-muted-foreground">
-              <span>{heatmap[0]?.date}</span>
-              <div className="flex items-center gap-1">
-                <span>меньше</span>
-                <div className="w-3 h-3 rounded-sm bg-muted" />
-                <div className="w-3 h-3 rounded-sm bg-primary/20" />
-                <div className="w-3 h-3 rounded-sm bg-primary/40" />
-                <div className="w-3 h-3 rounded-sm bg-primary/70" />
-                <div className="w-3 h-3 rounded-sm bg-primary" />
-                <span>больше</span>
+            <div className="flex items-center justify-between mt-4 text-xs text-muted-foreground">
+              <span className="tabular-nums">{heatmap[0]?.date}</span>
+              <div className="flex items-center gap-1.5">
+                <span>{lang === 'ru' ? 'меньше' : 'less'}</span>
+                <div className="w-3 h-3 rounded-md bg-muted-foreground/20" />
+                <div className="w-3 h-3 rounded-md bg-primary/30" />
+                <div className="w-3 h-3 rounded-md bg-primary/50" />
+                <div className="w-3 h-3 rounded-md bg-primary/75" />
+                <div className="w-3 h-3 rounded-md bg-primary" />
+                <span>{lang === 'ru' ? 'больше' : 'more'}</span>
               </div>
-              <span>{heatmap[heatmap.length - 1]?.date}</span>
+              <span className="tabular-nums">{heatmap[heatmap.length - 1]?.date}</span>
             </div>
           </TabsContent>
 
           <TabsContent value="insights" className="mt-4">
             {insights.length === 0 ? (
-              <p className="text-sm text-muted-foreground text-center py-8">{tr(UI.noDataYet, lang)}</p>
+              <div className="text-center py-12">
+                <div className="text-4xl mb-3 opacity-30">🌿</div>
+              <p className="text-sm text-muted-foreground">{tr(UI.noDataYet, lang)}</p>
+              </div>
             ) : (
               <ul className="space-y-3">
                 {insights.map((ins, i) => (
-                  <li key={i} className="text-sm p-3 rounded-lg bg-muted/50 border border-border">
-                    💡 {ins}
+                  <li key={i} className="text-sm p-4 rounded-2xl bg-muted/40 border border-border/50 leading-relaxed">
+                    <span className="text-base mr-1">💡</span> {ins}
                   </li>
                 ))}
               </ul>
             )}
-            <p className="text-xs text-muted-foreground mt-4">
+            <p className="text-xs text-muted-foreground mt-6 text-center italic font-serif">
               {lang === 'ru'
-                ? 'Инсайты строятся по вашим данным за все время. Чем больше дней вы пользуетесь приложением, тем точнее паттерны.'
-                : 'Insights are computed from all your data. The more days you use the app, the more accurate the patterns.'}
+                ? 'Инсайты строятся по вашим данным за всё время. Чем больше дней — тем точнее паттерны.'
+                : 'Insights are computed from all your data. The more days — the more accurate the patterns.'}
             </p>
           </TabsContent>
         </Tabs>

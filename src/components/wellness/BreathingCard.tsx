@@ -157,14 +157,16 @@ export function BreathingCard() {
         : 'anim-hold';
 
   return (
-    <Card>
+    <Card className="card-soft overflow-hidden">
       <CardHeader className="pb-3">
-        <CardTitle className="flex items-center justify-between text-base">
-          <span className="flex items-center gap-2">
-            <Wind className="h-4 w-4 text-primary" />
+        <CardTitle className="flex items-center justify-between text-base font-serif">
+          <span className="flex items-center gap-2 font-medium">
+            <span className="w-7 h-7 rounded-full flex items-center justify-center bg-primary/10">
+              <Wind className="h-3.5 w-3.5 text-primary" />
+            </span>
             {tr(UI.breathing, lang)}
           </span>
-          <span className="text-xs text-muted-foreground">
+          <span className="text-xs text-muted-foreground font-sans">
             {sessionsToday} {tr(UI.sessionsToday, lang)}
           </span>
         </CardTitle>
@@ -193,22 +195,47 @@ export function BreathingCard() {
         </div>
 
         {/* Breath circle */}
-        <div className="relative h-48 flex items-center justify-center">
+        <div className="relative h-56 md:h-64 flex items-center justify-center">
+          {/* Outer glow */}
           <div
-            className={`absolute rounded-full bg-primary/15 border border-primary/30 pointer-events-none ${running && phase ? animClass : ''}`}
-            style={{ width: 180, height: 180, ['--breath-dur' as string]: `${phase?.p.duration ?? 4}s` }}
+            className={`absolute rounded-full breath-glow pointer-events-none transition-opacity duration-700 ${running && phase ? 'opacity-100' : 'opacity-40'}`}
+            style={{ width: 260, height: 260 }}
           />
-          <div className="absolute rounded-full bg-primary/10 pointer-events-none" style={{ width: 120, height: 120 }} />
+          {/* Orbit ring (decorative) */}
+          <div
+            className="absolute rounded-full border border-primary/15 pointer-events-none"
+            style={{ width: 220, height: 220 }}
+          />
+          {/* Main breathing circle */}
+          <div
+            className={`absolute rounded-full pointer-events-none ${running && phase ? animClass : ''}`}
+            style={{
+              width: 180,
+              height: 180,
+              background: 'radial-gradient(circle at 35% 35%, color-mix(in srgb, var(--primary) 30%, transparent) 0%, color-mix(in srgb, var(--primary) 8%, transparent) 70%, transparent 100%)',
+              border: '1px solid color-mix(in srgb, var(--primary) 25%, transparent)',
+              ['--breath-dur' as string]: `${phase?.p.duration ?? 4}s`,
+            }}
+          />
+          {/* Inner stillness circle */}
+          <div
+            className="absolute rounded-full pointer-events-none"
+            style={{
+              width: 120,
+              height: 120,
+              background: 'radial-gradient(circle at 40% 40%, color-mix(in srgb, var(--primary) 15%, transparent) 0%, transparent 80%)',
+            }}
+          />
           <div className="text-center z-10 pointer-events-none">
             {running && phase ? (
               <>
-                <div className="text-2xl font-medium">{phaseLabel}</div>
-                <div className="text-sm text-muted-foreground mt-1 tabular-nums">
+                <div className="text-2xl md:text-3xl font-serif font-medium tracking-tight">{phaseLabel}</div>
+                <div className="text-xs text-muted-foreground mt-2 tabular-nums uppercase tracking-wider">
                   {tr(UI.cycle, lang)} {phase.cycle + 1} {tr(UI.of, lang)} {cfg.cyclesTarget}
                 </div>
               </>
             ) : (
-              <div className="text-sm text-muted-foreground px-6">
+              <div className="text-sm text-muted-foreground px-6 font-serif italic">
                 {tr(cfg.label, lang)} · {cfg.cyclesTarget} {tr(UI.cycles, lang)}
               </div>
             )}
@@ -219,7 +246,7 @@ export function BreathingCard() {
           onClick={running ? stop : start}
           variant={running ? 'destructive' : 'default'}
           size="lg"
-          className="w-full"
+          className="w-full h-12 rounded-full text-base font-medium"
         >
           {running ? <Square className="h-4 w-4 mr-2" /> : <Play className="h-4 w-4 mr-2" />}
           {running ? tr(UI.stopBreathing, lang) : tr(UI.startBreathing, lang)}

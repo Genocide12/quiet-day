@@ -26,10 +26,12 @@ export function SleepCard() {
   };
 
   return (
-    <Card>
+    <Card className="card-soft">
       <CardHeader className="pb-3">
-        <CardTitle className="flex items-center gap-2 text-base">
-          <Moon className="h-4 w-4 text-primary" />
+        <CardTitle className="flex items-center gap-2 text-base font-serif font-medium">
+          <span className="w-7 h-7 rounded-full flex items-center justify-center bg-primary/10">
+            <Moon className="h-3.5 w-3.5 text-primary" />
+          </span>
           {tr(UI.sleep, lang)}
         </CardTitle>
       </CardHeader>
@@ -44,7 +46,7 @@ export function SleepCard() {
               step={0.5}
               value={sleep.hours}
               onChange={(e) => update({ hours: parseFloat(e.target.value) || 0 })}
-              className="mt-1"
+              className="mt-1 rounded-xl bg-muted/30 border-border/50"
             />
           </div>
           <div>
@@ -54,8 +56,8 @@ export function SleepCard() {
                 <button
                   key={q}
                   onClick={() => update({ quality: q as SleepLog['quality'] })}
-                  className={`flex-1 h-9 rounded-md border text-sm transition-all ${
-                    sleep.quality === q ? 'border-primary bg-primary/15 font-medium' : 'border-border hover:bg-muted'
+                  className={`flex-1 h-9 rounded-lg border text-sm transition-all ${
+                    sleep.quality === q ? 'border-primary bg-primary/15 font-medium shadow-soft' : 'border-border/60 hover:bg-muted/50'
                   }`}
                 >
                   {q}
@@ -71,7 +73,7 @@ export function SleepCard() {
               type="time"
               value={sleep.bedTime ?? ''}
               onChange={(e) => update({ bedTime: e.target.value })}
-              className="mt-1"
+              className="mt-1 rounded-xl bg-muted/30 border-border/50"
             />
           </div>
           <div>
@@ -80,7 +82,7 @@ export function SleepCard() {
               type="time"
               value={sleep.wakeTime ?? ''}
               onChange={(e) => update({ wakeTime: e.target.value })}
-              className="mt-1"
+              className="mt-1 rounded-xl bg-muted/30 border-border/50"
             />
           </div>
         </div>

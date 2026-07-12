@@ -23,10 +23,12 @@ export function MoodCard() {
   };
 
   return (
-    <Card>
+    <Card className="card-soft">
       <CardHeader className="pb-3">
-        <CardTitle className="flex items-center gap-2 text-base">
-          <Smile className="h-4 w-4 text-primary" />
+        <CardTitle className="flex items-center gap-2 text-base font-serif font-medium">
+          <span className="w-7 h-7 rounded-full flex items-center justify-center bg-primary/10">
+            <Smile className="h-3.5 w-3.5 text-primary" />
+          </span>
           {tr(UI.mood, lang)}
         </CardTitle>
       </CardHeader>
@@ -37,7 +39,7 @@ export function MoodCard() {
           value={note}
           onChange={(e) => setMood(morning ? 'morning' : 'evening', morning ?? evening ?? 3, e.target.value)}
           placeholder={tr(UI.moodNote, lang)}
-          className="resize-none text-sm"
+          className="resize-none text-sm rounded-xl bg-muted/30 border-border/50"
           rows={2}
         />
       </CardContent>
@@ -64,10 +66,10 @@ function MoodRow({
           <button
             key={lvl}
             onClick={() => onPick(lvl)}
-            className={`flex-1 flex flex-col items-center gap-1 py-2 rounded-lg border transition-all ${
+            className={`flex-1 flex flex-col items-center gap-1 py-2.5 rounded-xl border transition-all ${
               value === lvl
-                ? 'border-primary bg-primary/10 scale-105'
-                : 'border-transparent hover:bg-muted'
+                ? 'border-primary bg-primary/10 scale-105 shadow-soft'
+                : 'border-transparent hover:bg-muted/50'
             }`}
             aria-label={tr(MOOD_LABELS[lvl], lang)}
           >

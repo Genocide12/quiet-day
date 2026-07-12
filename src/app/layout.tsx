@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import { Geist, Geist_Mono, Noto_Serif } from "next/font/google";
 import "./globals.css";
 import { Toaster } from "@/components/ui/toaster";
 import { Toaster as SonnerToaster } from "@/components/ui/sonner";
@@ -17,9 +17,16 @@ const geistMono = Geist_Mono({
   subsets: ["latin"],
 });
 
+const notoSerif = Noto_Serif({
+  variable: "--font-noto-serif",
+  subsets: ["latin", "cyrillic"],
+  weight: ["400", "500", "600", "700"],
+  style: ["normal", "italic"],
+});
+
 export const metadata: Metadata = {
   title: "Тихий день · Quiet Day",
-  description: "Ваш дневной ритм: дыхание, вода, настроение, сон и тихая рефлексия. Your daily rhythm: breath, water, mood, sleep and a quiet reflection.",
+  description: "Дыхание, вода, настроение, сон и тихая рефлексия — в одном дне. Your daily rhythm: breath, water, mood, sleep and a quiet reflection.",
   keywords: ["wellness", "meditation", "breathing", "hydration", "mood", "тихий день", "медитация", "дыхание"],
   authors: [{ name: "Quiet Day" }],
   manifest: "/manifest.json",
@@ -65,11 +72,13 @@ export default function RootLayout({
         <script src="https://telegram.org/js/telegram-web-app.js" async />
       </head>
       <body
-        className={`${geistSans.variable} ${geistMono.variable} antialiased bg-background text-foreground phase-bg`}
+        className={`${geistSans.variable} ${geistMono.variable} ${notoSerif.variable} antialiased bg-background text-foreground phase-bg`}
       >
         <ErrorBoundary>
           <ThemeSync />
           <ServiceWorkerRegister />
+          <div className="orb orb-1" aria-hidden />
+          <div className="orb orb-2" aria-hidden />
           {children}
           <Toaster />
           <SonnerToaster position="top-center" />

@@ -27,10 +27,12 @@ export function MovementCard() {
   };
 
   return (
-    <Card>
+    <Card className="card-soft">
       <CardHeader className="pb-3">
-        <CardTitle className="flex items-center gap-2 text-base">
-          <Activity className="h-4 w-4 text-primary" />
+        <CardTitle className="flex items-center gap-2 text-base font-serif font-medium">
+          <span className="w-7 h-7 rounded-full flex items-center justify-center bg-primary/10">
+            <Activity className="h-3.5 w-3.5 text-primary" />
+          </span>
           {tr(UI.movement, lang)}
         </CardTitle>
       </CardHeader>
@@ -43,7 +45,7 @@ export function MovementCard() {
               min={0}
               value={m.steps ?? 0}
               onChange={(e) => update({ steps: parseInt(e.target.value, 10) || 0 })}
-              className="mt-1"
+              className="mt-1 rounded-xl bg-muted/30 border-border/50"
             />
           </div>
           <div>
@@ -53,7 +55,7 @@ export function MovementCard() {
               min={0}
               value={m.activeMinutes ?? 0}
               onChange={(e) => update({ activeMinutes: parseInt(e.target.value, 10) || 0 })}
-              className="mt-1"
+              className="mt-1 rounded-xl bg-muted/30 border-border/50"
             />
           </div>
         </div>
@@ -64,7 +66,7 @@ export function MovementCard() {
             value={m.kind ?? ''}
             onChange={(e) => update({ kind: e.target.value })}
             placeholder={lang === 'ru' ? 'прогулка, йога…' : 'walk, yoga…'}
-            className="mt-1"
+            className="mt-1 rounded-xl bg-muted/30 border-border/50"
           />
         </div>
       </CardContent>

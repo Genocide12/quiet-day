@@ -52,34 +52,37 @@ export function ReflectionCard() {
     .slice(0, 7);
 
   return (
-    <Card className="md:col-span-2">
+    <Card className="card-soft md:col-span-2 overflow-hidden">
       <CardHeader className="pb-3">
-        <CardTitle className="flex items-center justify-between text-base">
-          <span className="flex items-center gap-2">
-            <Moon className="h-4 w-4 text-primary" />
+        <CardTitle className="flex items-center justify-between text-base font-serif">
+          <span className="flex items-center gap-2 font-medium">
+            <span className="w-7 h-7 rounded-full flex items-center justify-center bg-primary/10">
+              <Moon className="h-3.5 w-3.5 text-primary" />
+            </span>
             {tr(UI.reflection, lang)}
           </span>
           {ttsEnabled && (
-            <Button onClick={listen} variant="ghost" size="sm">
+            <Button onClick={listen} variant="ghost" size="sm" className="rounded-full">
               <Volume2 className="h-4 w-4 mr-1" />
               {tr(UI.reflectionListen, lang)}
             </Button>
           )}
         </CardTitle>
       </CardHeader>
-      <CardContent className="space-y-4">
-        <div>
-          <div className="text-xs text-muted-foreground mb-1">{tr(UI.reflectionPrompt, lang)}</div>
-          <p className="text-lg font-serif italic leading-snug">{tr(prompt.q, lang)}</p>
+      <CardContent className="space-y-5">
+        <div className="relative p-5 md:p-6 rounded-2xl bg-muted/30 border border-border/50">
+          <div className="absolute top-3 left-3 text-5xl text-primary/15 font-serif leading-none select-none">"</div>
+          <div className="text-[11px] text-muted-foreground mb-2 uppercase tracking-[0.18em]">{tr(UI.reflectionPrompt, lang)}</div>
+          <p className="text-lg md:text-xl font-serif italic leading-snug pl-6">{tr(prompt.q, lang)}</p>
         </div>
         <Textarea
           value={answer}
           onChange={(e) => setAnswer(e.target.value)}
           placeholder={tr(UI.reflectionAnswer, lang)}
           rows={4}
-          className="resize-none"
+          className="resize-none rounded-xl bg-muted/30 border-border/50 text-base"
         />
-        <Button onClick={save} disabled={!answer.trim()} size="sm">
+        <Button onClick={save} disabled={!answer.trim()} size="sm" className="rounded-full">
           <Save className="h-4 w-4 mr-1" />
           {tr(UI.moodSave, lang)}
         </Button>
