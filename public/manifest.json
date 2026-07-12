@@ -1,0 +1,22 @@
+{
+  "name": "Тихий день · Quiet Day",
+  "short_name": "Quiet Day",
+  "description": "Дыхание, вода, настроение, сон и тихая рефлексия — в одном дне.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#f5e6c8",
+  "theme_color": "#1a1a2e",
+  "lang": "ru",
+  "categories": ["health", "lifestyle", "productivity"],
+  "icons": [
+    { "src": "/icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any maskable" },
+    { "src": "/icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" },
+    { "src": "/icons/icon.svg", "sizes": "any", "type": "image/svg+xml" }
+  ],
+  "shortcuts": [
+    { "name": "Дыхание", "short_name": "Breath", "url": "/?tab=today", "icons": [{ "src": "/icons/icon-192.png", "sizes": "192x192" }] },
+    { "name": "Статистика", "short_name": "Stats", "url": "/?tab=stats", "icons": [{ "src": "/icons/icon-192.png", "sizes": "192x192" }] }
+  ]
+}
