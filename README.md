@@ -1,3 +1,24 @@
+<!-- GEN-REPO-SHOWCASE -->
+<p align="center"><img src=".github/gen-cover.svg" alt="Quiet Day — project cover" width="100%"></p>
+
+# Quiet Day
+
+[Русский](#русский) · [English](#english) · [Website](https://quiet-day-five.vercel.app/) · [Releases](https://github.com/Genocide12/quiet-day/releases) · [Issues](https://github.com/Genocide12/quiet-day/issues) · [GEN Projects](https://genocide12.github.io/)
+
+## Русский
+
+Двуязычный PWA-дневник: дыхание, вода, сон, настроение, движение, рефлексия и статистика. В интерфейсе предусмотрены голос и тактильная обратная связь.
+
+[Инструкции и запуск](.github/GEN-GUIDE.md)
+
+## English
+
+Bilingual wellness PWA covering breathing, hydration, sleep, mood, movement, reflection and statistics, with voice and haptic feedback.
+
+[Setup and release notes](.github/GEN-GUIDE.md)
+
+<!-- /GEN-REPO-SHOWCASE -->
+
 # quiet-day
 
 <!-- GEN-CATALOG-OVERVIEW -->
